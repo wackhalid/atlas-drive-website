@@ -10,6 +10,7 @@ import { t } from '../data/translations.js'
 export default function Footer() {
   const { lang } = useLanguage()
   const ui = t.ui[lang]
+  const partners = t.partners[lang]
 
   return (
     <footer className="bg-char text-sand/50 py-12 border-t border-gold/10">
@@ -77,7 +78,7 @@ export default function Footer() {
       {/* HolidayCab Partner Badges */}
       <div className="max-w-6xl mx-auto px-5 md:px-8 mt-10 text-center">
         <h3 className="font-mark text-gold text-[10px] tracking-widest2 uppercase mb-5">
-          Our Booking Partners
+          {partners.title}
         </h3>
 
         <div className="flex flex-wrap justify-center items-center gap-8">
@@ -101,7 +102,7 @@ export default function Footer() {
               loading="lazy"
               style={{ display: 'block', margin: '0 auto 4px' }}
             />
-            HolidayCab partner · Marrakesh
+            {partners.partner1}
           </a>
 
           <a
@@ -124,7 +125,7 @@ export default function Footer() {
               loading="lazy"
               style={{ display: 'block', margin: '0 auto 4px' }}
             />
-            HolidayCab partner · Essaouira-Mogador
+            {partners.partner2}
           </a>
         </div>
       </div>

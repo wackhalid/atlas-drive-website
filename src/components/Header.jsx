@@ -6,14 +6,9 @@ import { languages, t } from '../data/translations.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { buildWhatsAppLink } from '../lib/whatsapp.js'
 import { trackEvent } from '../lib/analytics.js'
+import { getService } from '../data/services.js'
 
-const serviceLinks = [
-  ['marrakech-airport-transfers', 'Airport Transfers'],
-  ['private-transfers', 'Private Transfers'],
-  ['private-day-trips', 'Private Day Trips'],
-  ['chauffeur-service', 'Chauffeur Service'],
-  ['multi-day-transportation', 'Multi-Day Transportation'],
-]
+const serviceLinkKeys = ['marrakech-airport-transfers','private-transfers','private-day-trips','chauffeur-service','multi-day-transportation']
 const routeLinks = [['marrakech-to-essaouira','Marrakech to Essaouira'],['marrakech-to-agadir','Marrakech to Agadir'],['marrakech-to-casablanca','Marrakech to Casablanca'],['marrakech-to-imlil','Marrakech to Imlil'],['marrakech-to-merzouga','Marrakech to Merzouga']]
 
 export default function Header() {
@@ -32,7 +27,7 @@ export default function Header() {
         <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink-0"><Logo className="w-9 h-9 sm:w-11 sm:h-11" /><span className="header-brand font-mark text-[13px] sm:text-sm tracking-[0.08em] sm:tracking-widest2 whitespace-nowrap">ATLAS DRIVE</span></Link>
         <nav className="hidden lg:flex items-center gap-6">
           <Link to="/" className="text-sand/80 hover:text-gold text-sm">{ui.home}</Link>
-          <div className="relative"><button onClick={() => setServicesOpen(!servicesOpen)} className="text-sand/80 hover:text-gold text-sm">{ui.services} ▾</button>{servicesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{serviceLinks.map(([slug,label]) => <Link key={slug} to={`/services/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
+          <div className="relative"><button onClick={() => setServicesOpen(!servicesOpen)} className="text-sand/80 hover:text-gold text-sm">{ui.services} ▾</button>{servicesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{serviceLinkKeys.map((slug) => <Link key={slug} to={`/services/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{t.serviceList[lang][slug]?.title || getService(slug)?.title}</Link>)}</div>}</div>
           <div className="relative"><button onClick={() => setRoutesOpen(!routesOpen)} className="text-sand/80 hover:text-gold text-sm">{ui.routes} ▾</button>{routesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{routeLinks.map(([slug,label]) => <Link key={slug} to={`/routes/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
           <button onClick={() => goAnchor('pricing')} className="text-sand/80 hover:text-gold text-sm">{ui.prices}</button>
           <button onClick={() => goAnchor('reviews')} className="text-sand/80 hover:text-gold text-sm">{ui.reviews}</button>
