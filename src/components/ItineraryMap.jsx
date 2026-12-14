@@ -14,12 +14,23 @@ function loadLeaflet() {
   return leafletPromise
 }
 
-function goldIcon(L, kind) {
+function cityIcon(L) {
   return L.divIcon({
     className: '',
-    iconSize: [18, 18],
-    iconAnchor: [9, 9],
-    html: `<span style="display:block;width:18px;height:18px;border-radius:50%;background:${kind === 'end' ? '#8a6d2f' : '#C6A15B'};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></span>`,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+    html: '<span style="display:block;width:14px;height:14px;border-radius:50%;background:#E53935;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></span>',
+  })
+}
+
+function cityLabel(L, coords, name) {
+  return L.marker(coords, {
+    interactive: false,
+    icon: L.divIcon({
+      className: '',
+      iconSize: [0, 0],
+      html: `<span style="position:absolute;left:12px;top:-6px;white-space:nowrap;background:rgba(255,255,255,.92);color:#1a1a1a;font:600 11px/1.4 sans-serif;padding:2px 6px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.3)">${name}</span>`,
+    }),
   })
 }
 
@@ -45,26 +56,29 @@ export default function ItineraryMap({ from, to, dark = false }) {
     if (!visible) return
     let cancelled = false
     let map = null
-    let routeLine = null
     const start = getCityCoords(from)
     const end = getCityCoords(to)
 
     loadLeaflet().then((L) => {
       if (cancelled || !holderRef.current || !start || !end) return
-      map = L.map(holderRef.current, { scrollWheelZoom: false, attributionControl: true })
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        maxZoom: 18,
+      map = L.map(holderRef.current, { scrollWheelZoom: false, zoomControl: true })
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
       }).addTo(map)
-      L.marker(start, { icon: goldIcon(L, 'start') }).addTo(map)
-      L.marker(end, { icon: goldIcon(L, 'end') }).addTo(map)
-      const bounds = L.latLngBounds([start, end])
-      map.fitBounds(bounds, { padding: [28, 28] })
 
-      const drawStraight = () => {
-        if (cancelled || !map) return
-        routeLine = L.polyline([start, end], { color: '#C6A15B', weight: 3, dashArray: '6 8', opacity: 0.9 }).addTo(map)
+      const bounds = L.latLngBounds([start, end])
+      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 10 })
+
+      const drawLine = (coords, dashed) => {
+        L.polyline(coords, { color: '#E53935', weight: 3, opacity: 0.9, ...(dashed ? { dashArray: '6 8' } : {}) }).addTo(map)
       }
+
+      drawLine([start, end], true)
+      L.marker(start, { icon: cityIcon(L) }).addTo(map)
+      L.marker(end, { icon: cityIcon(L) }).addTo(map)
+      cityLabel(L, start, from).addTo(map)
+      cityLabel(L, end, to).addTo(map)
 
       fetch(`https://router.project-osrm.org/route/v1/driving/${start[1]},${start[0]};${end[1]},${end[0]}?overview=full&geometries=geojson`)
         .then((response) => {
@@ -74,12 +88,11 @@ export default function ItineraryMap({ from, to, dark = false }) {
         .then((data) => {
           if (cancelled || !map) return
           const route = data?.routes?.[0]
-          if (!route?.geometry?.coordinates) { drawStraight(); setInfo(null); return }
-          const coords = route.geometry.coordinates.map(([lng, lat]) => [lat, lng])
-          routeLine = L.polyline(coords, { color: '#C6A15B', weight: 4, opacity: 0.95 }).addTo(map)
+          if (!route?.geometry?.coordinates) { setInfo(null); return }
+          drawLine(route.geometry.coordinates.map(([lng, lat]) => [lat, lng]), false)
           setInfo({ km: Math.round(route.distance / 1000), minutes: Math.round(route.duration / 60) })
         })
-        .catch(() => { if (!cancelled) { drawStraight(); setInfo(null) } })
+        .catch(() => { if (!cancelled) setInfo(null) })
     })
 
     return () => { cancelled = true; if (map) map.remove() }
