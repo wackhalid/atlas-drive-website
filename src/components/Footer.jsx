@@ -9,6 +9,7 @@ import { t } from '../data/translations.js'
 
 export default function Footer() {
   const { lang } = useLanguage()
+  const ui = t.ui[lang]
 
   return (
     <footer className="bg-char text-sand/50 py-12 border-t border-gold/10">
@@ -25,7 +26,7 @@ export default function Footer() {
 
         <div>
           <h3 className="font-mark text-gold text-[10px] tracking-widest2 uppercase mb-4">
-            Services
+            {ui.footerServices}
           </h3>
           {services.map((service) => (
             <Link
@@ -40,7 +41,7 @@ export default function Footer() {
 
         <div>
           <h3 className="font-mark text-gold text-[10px] tracking-widest2 uppercase mb-4">
-            Popular routes
+            {ui.footerRoutes}
           </h3>
           {getPublishedRoutes().slice(0, 6).map((route) => (
             <Link
@@ -55,7 +56,7 @@ export default function Footer() {
 
         <div>
           <h3 className="font-mark text-gold text-[10px] tracking-widest2 uppercase mb-4">
-            Contact
+            {ui.footerContact}
           </h3>
           <a
             href={`mailto:${business.email}`}

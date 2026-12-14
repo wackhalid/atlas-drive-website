@@ -23,7 +23,7 @@ export default function Header() {
   const [routesOpen, setRoutesOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-  const nav = t.nav[lang]
+  const ui = t.ui[lang]
   const whatsapp = buildWhatsAppLink({ route: '' })
   const goAnchor = (id) => { setOpen(false); if (location.pathname === '/') document.getElementById(id)?.scrollIntoView(); else navigate(`/#${id}`) }
   return (
@@ -31,17 +31,17 @@ export default function Header() {
       <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink-0"><Logo className="w-9 h-9 sm:w-11 sm:h-11" /><span className="header-brand font-mark text-[13px] sm:text-sm tracking-[0.08em] sm:tracking-widest2 whitespace-nowrap">ATLAS DRIVE</span></Link>
         <nav className="hidden lg:flex items-center gap-6">
-          <Link to="/" className="text-sand/80 hover:text-gold text-sm">Home</Link>
-          <div className="relative"><button onClick={() => setServicesOpen(!servicesOpen)} className="text-sand/80 hover:text-gold text-sm">Services ▾</button>{servicesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{serviceLinks.map(([slug,label]) => <Link key={slug} to={`/services/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
-          <div className="relative"><button onClick={() => setRoutesOpen(!routesOpen)} className="text-sand/80 hover:text-gold text-sm">Routes ▾</button>{routesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{routeLinks.map(([slug,label]) => <Link key={slug} to={`/routes/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
-          <button onClick={() => goAnchor('pricing')} className="text-sand/80 hover:text-gold text-sm">Prices</button>
-          <button onClick={() => goAnchor('reviews')} className="text-sand/80 hover:text-gold text-sm">Reviews</button>
-          <Link to="/about" className="text-sand/80 hover:text-gold text-sm">About</Link>
-          <Link to="/contact" className="text-sand/80 hover:text-gold text-sm">Contact</Link>
+          <Link to="/" className="text-sand/80 hover:text-gold text-sm">{ui.home}</Link>
+          <div className="relative"><button onClick={() => setServicesOpen(!servicesOpen)} className="text-sand/80 hover:text-gold text-sm">{ui.services} ▾</button>{servicesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{serviceLinks.map(([slug,label]) => <Link key={slug} to={`/services/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
+          <div className="relative"><button onClick={() => setRoutesOpen(!routesOpen)} className="text-sand/80 hover:text-gold text-sm">{ui.routes} ▾</button>{routesOpen && <div className="absolute top-8 left-0 w-56 bg-ink border border-gold/20 p-3 space-y-2">{routeLinks.map(([slug,label]) => <Link key={slug} to={`/routes/${slug}`} className="block text-sand/75 hover:text-gold text-sm">{label}</Link>)}</div>}</div>
+          <button onClick={() => goAnchor('pricing')} className="text-sand/80 hover:text-gold text-sm">{ui.prices}</button>
+          <button onClick={() => goAnchor('reviews')} className="text-sand/80 hover:text-gold text-sm">{ui.reviews}</button>
+          <Link to="/about" className="text-sand/80 hover:text-gold text-sm">{ui.about}</Link>
+          <Link to="/contact" className="text-sand/80 hover:text-gold text-sm">{ui.contact}</Link>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3"><div className="flex items-center border border-gold/30 rounded-full overflow-hidden">{languages.map((l) => <button key={l.code} onClick={() => setLang(l.code)} className={`px-1 sm:px-2.5 py-1.5 text-[10px] tracking-wider ${lang === l.code ? 'bg-gold text-ink' : 'text-sand/70 hover:text-gold'}`}><Flag code={l.code} /> {l.label}</button>)}</div><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_click', { location: 'header' })} className="hidden sm:inline-block px-5 py-2.5 bg-gold text-ink text-sm font-semibold rounded-full hover:bg-gold-light">{t.bookNow[lang]}</a><button className="lg:hidden text-gold p-2" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button></div>
       </div>
-      {open && <div className="lg:hidden bg-ink border-t border-gold/20 px-5 py-4 flex flex-col gap-4"><Link to="/" onClick={() => setOpen(false)} className="text-sand/85 text-sm">Home</Link><Link to="/services" onClick={() => setOpen(false)} className="text-sand/85 text-sm">Services</Link><Link to="/routes" onClick={() => setOpen(false)} className="text-sand/85 text-sm">Routes</Link><button onClick={() => goAnchor('pricing')} className="text-left text-sand/85 text-sm">Prices</button><button onClick={() => goAnchor('reviews')} className="text-left text-sand/85 text-sm">Reviews</button><Link to="/about" onClick={() => setOpen(false)} className="text-sand/85 text-sm">About</Link><Link to="/contact" onClick={() => setOpen(false)} className="text-sand/85 text-sm">Contact</Link></div>}
+      {open && <div className="lg:hidden bg-ink border-t border-gold/20 px-5 py-4 flex flex-col gap-4"><Link to="/" onClick={() => setOpen(false)} className="text-sand/85 text-sm">{ui.home}</Link><Link to="/services" onClick={() => setOpen(false)} className="text-sand/85 text-sm">{ui.services}</Link><Link to="/routes" onClick={() => setOpen(false)} className="text-sand/85 text-sm">{ui.routes}</Link><button onClick={() => goAnchor('pricing')} className="text-left text-sand/85 text-sm">{ui.prices}</button><button onClick={() => goAnchor('reviews')} className="text-left text-sand/85 text-sm">{ui.reviews}</button><Link to="/about" onClick={() => setOpen(false)} className="text-sand/85 text-sm">{ui.about}</Link><Link to="/contact" onClick={() => setOpen(false)} className="text-sand/85 text-sm">{ui.contact}</Link></div>}
     </header>
   )
 }
