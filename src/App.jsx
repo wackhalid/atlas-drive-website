@@ -10,7 +10,8 @@ import NotFound from './pages/NotFound.jsx'
 import { getPublishedRoutes } from './data/routes.js'
 import { services } from './data/services.js'
 import { LanguageProvider } from './context/LanguageContext.jsx'
+import { CurrencyProvider } from './context/CurrencyContext.jsx'
 
-function SiteLayout() { return <LanguageProvider><Layout /></LanguageProvider> }
+function SiteLayout() { return <LanguageProvider><CurrencyProvider><Layout /></CurrencyProvider></LanguageProvider> }
 export const routes = [{ path: '/', element: <SiteLayout />, children: [{ index: true, element: <Home /> }, { path: 'services', element: <Services /> }, { path: 'services/:slug', element: <ServiceDetail />, getStaticPaths: () => services.map((service) => `services/${service.slug}`) }, { path: 'routes', element: <Routes /> }, { path: 'routes/:slug', element: <RouteDetail />, getStaticPaths: () => getPublishedRoutes().map((route) => `routes/${route.slug}`) }, { path: 'about', element: <AboutPage /> }, { path: 'contact', element: <ContactPage /> }, { path: '*', element: <NotFound /> }] }]
 export default routes
