@@ -561,10 +561,10 @@ export const t = {
     de: { title: 'Unser Fahrzeug', subtitle: 'Reisen Sie mit Komfort und Sicherheit — eine moderne, klimatisierte Flotte mit höchstem Pflege standard.', comfort: 'Komfort und Sicherheit', book: 'Jetzt buchen', features: { ac: 'Klimaanlage', passengers: 'Bis zu 4 Passagiere', luggage: 'Großer Gepäckraum', water: 'Kostenloses Flaschenwasser', wifi: 'Kostenloses WLAN an Bord', driver: 'Professioneller Fahrer', clean: 'Sauber und komfortabel', seat: 'Babysitz auf Anfrage (bitte bei der Buchung angeben)' } },
   },
   partners: {
-    en: { title: 'Our Booking Partners', partner1: 'HolidayCab partner · Marrakesh', partner2: 'HolidayCab partner · Essaouira-Mogador', tripAdvisor: 'TripAdvisor' },
-    fr: { title: 'Nos Partenaires de Réservation', partner1: 'Partenaire HolidayCab · Marrakech', partner2: 'Partenaire HolidayCab · Essaouira-Mogador', tripAdvisor: 'TripAdvisor' },
-    es: { title: 'Nuestros Socios de Reserva', partner1: 'Socio de HolidayCab · Marrakech', partner2: 'Socio de HolidayCab · Esauira-Mogador', tripAdvisor: 'TripAdvisor' },
-    de: { title: 'Unsere Buchungspartner', partner1: 'HolidayCab-Partner · Marrakesch', partner2: 'HolidayCab-Partner · Essaouira-Mogador', tripAdvisor: 'TripAdvisor' },
+    en: { title: 'Our Booking Partners', partner1: 'HolidayCab partner · Marrakesh', partner2: 'HolidayCab partner · Essaouira-Mogador', tripAdvisor: 'TripAdvisor', reviewsOn: 'Reviews on Tripadvisor' },
+    fr: { title: 'Nos Partenaires de Réservation', partner1: 'Partenaire HolidayCab · Marrakech', partner2: 'Partenaire HolidayCab · Essaouira-Mogador', tripAdvisor: 'TripAdvisor', reviewsOn: 'Avis sur Tripadvisor' },
+    es: { title: 'Nuestros Socios de Reserva', partner1: 'Socio de HolidayCab · Marrakech', partner2: 'Socio de HolidayCab · Esauira-Mogador', tripAdvisor: 'TripAdvisor', reviewsOn: 'Opiniones en Tripadvisor' },
+    de: { title: 'Unsere Buchungspartner', partner1: 'HolidayCab-Partner · Marrakesch', partner2: 'HolidayCab-Partner · Essaouira-Mogador', tripAdvisor: 'TripAdvisor', reviewsOn: 'Bewertungen auf Tripadvisor' },
   },
   reviewsTexts: {
     en: {},

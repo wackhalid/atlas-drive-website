@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { t } from '../data/translations.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -22,6 +22,40 @@ export default function OurVehicle() {
   const { lang } = useLanguage()
   const v = t.ourVehicle[lang]
   const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const pauseTimer = useRef(null)
+  const touchStart = useRef(null)
+  const reducedMotion = useRef(false)
+
+  useEffect(() => {
+    reducedMotion.current = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
+  }, [])
+
+  useEffect(() => {
+    if (paused || reducedMotion.current) return undefined
+    const timer = setInterval(() => {
+      setActive((current) => (current + 1) % slides.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [paused])
+
+  const pauseThenResume = () => {
+    setPaused(true)
+    clearTimeout(pauseTimer.current)
+    pauseTimer.current = setTimeout(() => setPaused(false), 10000)
+  }
+
+  useEffect(() => () => clearTimeout(pauseTimer.current), [])
+
+  const goTo = (index) => { setActive((index + slides.length) % slides.length); pauseThenResume() }
+
+  const onTouchStart = (event) => { touchStart.current = event.touches[0].clientX }
+  const onTouchEnd = (event) => {
+    if (touchStart.current === null) return
+    const delta = event.changedTouches[0].clientX - touchStart.current
+    if (Math.abs(delta) > 40) goTo(active + (delta < 0 ? 1 : -1))
+    touchStart.current = null
+  }
 
   return (
     <section id="vehicle" className="relative bg-ink text-sand py-24 md:py-32 overflow-hidden">
@@ -34,19 +68,23 @@ export default function OurVehicle() {
         </div>
 
         <div className="reveal grid lg:grid-cols-2 gap-8 items-center">
-          <div className="relative rounded-lg overflow-hidden border border-gold/25">
+          <div
+            className="relative rounded-lg overflow-hidden border border-gold/25"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
             {slides.map((src, i) => (
               <img
                 key={src}
                 src={src}
                 alt={i === 0 ? 'Atlas Drive vehicle exterior' : 'Atlas Drive vehicle interior'}
                 loading="lazy"
-                className={`w-full h-64 md:h-80 object-cover transition-opacity duration-700 ${active === i ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+                className={`w-full h-64 md:h-80 object-cover object-center transition-opacity duration-700 ${active === i ? 'opacity-100 relative' : 'opacity-0 absolute inset-0'}`}
               />
             ))}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {slides.map((_, i) => (
-                <button key={i} aria-label={`Slide ${i + 1}`} onClick={() => setActive(i)} className={`w-2.5 h-2.5 rounded-full transition-colors ${active === i ? 'bg-gold' : 'bg-sand/40 hover:bg-sand/70'}`} />
+                <button key={i} aria-label={`Slide ${i + 1}`} onClick={() => goTo(i)} className={`w-2.5 h-2.5 rounded-full transition-colors ${active === i ? 'bg-gold' : 'bg-sand/40 hover:bg-sand/70'}`} />
               ))}
             </div>
           </div>

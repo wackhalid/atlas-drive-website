@@ -7,6 +7,21 @@ import { getPublishedRoutes } from '../data/routes.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { t } from '../data/translations.js'
 
+function TripAdvisorMark() {
+  return (
+    <svg viewBox="0 0 48 24" width="72" height="36" role="img" aria-label="TripAdvisor">
+      <g fill="none" stroke="#F4EEDF" strokeWidth="1.6">
+        <circle cx="15" cy="14" r="6.2" />
+        <circle cx="33" cy="14" r="6.2" />
+        <circle cx="15" cy="14" r="2.2" fill="#F4EEDF" stroke="none" />
+        <circle cx="33" cy="14" r="2.2" fill="#F4EEDF" stroke="none" />
+        <path d="M6 12.5C10 7 18 5 24 7.5 30 5 38 7 42 12.5" strokeLinecap="round" />
+        <path d="M24 7.5l-2.6-3M24 7.5l2.6-3" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
 export default function Footer() {
   const { lang } = useLanguage()
   const ui = t.ui[lang]
@@ -133,20 +148,11 @@ export default function Footer() {
             rel="noopener noreferrer"
             aria-label="Visit our TripAdvisor page"
             title={partners.tripAdvisor}
-            style={{
-              display: 'inline-flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '84px',
-              height: '84px',
-              borderRadius: '50%',
-              background: '#34E0A1',
-              color: '#000',
-              textDecoration: 'none',
-            }}
+            className="inline-flex flex-col items-center justify-center gap-1 rounded-lg border border-gold/40 bg-ink/90 px-5 py-3 hover:border-gold transition-colors"
+            style={{ minHeight: '84px', minWidth: '168px', font: '12px/1.4 sans-serif', color: '#F4EEDF' }}
           >
-            <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M12 7.5c-1.62 0-3.04.86-3.83 2.14A4.49 4.49 0 0 0 4.5 8.5C2.57 8.5 1 10.07 1 12s1.57 3.5 3.5 3.5c1.06 0 2.01-.47 2.65-1.21A4.99 4.99 0 0 0 12 17.5a4.99 4.99 0 0 0 4.85-3.21A3.49 3.49 0 0 0 19.5 15.5c1.93 0 3.5-1.57 3.5-3.5s-1.57-3.5-3.5-3.5c-1.42 0-2.64.84-3.2 2.05A5.1 5.1 0 0 0 12 7.5Zm-7.5 6.6A2.1 2.1 0 1 1 4.5 8.9a2.1 2.1 0 0 1 0 5.2Zm7.5 1.7a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6Zm7.5-1.7a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/></svg>
+            <TripAdvisorMark />
+            <span>{partners.reviewsOn}</span>
           </a>
         </div>
       </div>
