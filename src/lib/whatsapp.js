@@ -1,5 +1,6 @@
 import { business } from '../data/business.js'
 import { vehicles } from '../data/vehicles.js'
+import { formatPrice } from '../data/currency.js'
 
 export function buildWhatsAppLink({ route = '', vehicle = '', name = '', pickup = '', destination = '', date = '', time = '', passengers = '', luggage = '', notes = '' } = {}) {
   const vehicleData = vehicles[vehicle]
@@ -44,7 +45,7 @@ export function buildBookingWhatsAppLink({ locale = 'en', vehicle = '', name = '
   addLine('👥', labels.passengers, passengers)
   addLine('🧳', labels.luggage, luggage)
   addLine('🚙', labels.vehicle, vehicleData ? `${vehicleData.name} (${vehicleData.passengers})` : vehicle)
-  addLine('💰', labels.price, price ? `${price} ${currency}` : '')
+  addLine('💰', labels.price, price !== '' && price !== null && price !== undefined ? formatPrice(price, currency).whatsapp : '')
   addLine('📞', labels.phone, phone)
   addLine('👤', labels.name, name)
   addLine('✈️', labels.flight, flight)

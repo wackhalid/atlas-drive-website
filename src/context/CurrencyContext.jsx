@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { exchangeRates } from '../data/currency.js'
+import { exchangeRates, formatPrice as formatCurrencyPrice } from '../data/currency.js'
 
 const STORAGE_KEY = 'atlas-drive-currency'
 const DEFAULT_CURRENCY = 'MAD'
@@ -23,12 +23,9 @@ export function CurrencyProvider({ children }) {
     } catch { /* storage unavailable — ignore */ }
   }
 
-  const convert = (amountMAD) => {
-    const value = amountMAD * exchangeRates[currency]
-    return `≈ ${Math.round(value)} ${currency}`
-  }
+  const formatPrice = (amountMAD) => formatCurrencyPrice(amountMAD, currency)
 
-  return <CurrencyContext.Provider value={{ currency, setCurrency: changeCurrency, convert }}>{children}</CurrencyContext.Provider>
+  return <CurrencyContext.Provider value={{ currency, setCurrency: changeCurrency, formatPrice }}>{children}</CurrencyContext.Provider>
 }
 
 export function useCurrency() {
