@@ -16,7 +16,7 @@ export default function BookingForm({ route }) {
   const [babySeat, setBabySeat] = useState(false)
   const [sent, setSent] = useState(false)
   const { lang } = useLanguage()
-  const { currency, convert } = useCurrency()
+  const { currency, formatPrice } = useCurrency()
   const ui = t.ui[lang]
   const minDate = useMemo(() => new Date().toISOString().slice(0, 10), [])
   const update = (event) => { const { name, value } = event.target; setForm((current) => ({ ...current, [name]: value, ...(name === 'passengers' ? { vehicle: vehicleForPassengers(value) } : {}) })) }
